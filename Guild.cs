@@ -60,6 +60,15 @@ public class Guild {
         return c;
     }
     public Hero? FindStrongest() {
-        if ()
+        if (_heroes.Count == 0) {
+        return null;
+    }
+    Hero strongest = _heroes[0];
+    foreach (Hero i in _heroes) {
+        if (i.Health > strongest.Health) {
+            strongest = i;
+        }
+    }
+    return strongest;
     }
 }

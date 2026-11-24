@@ -1,12 +1,12 @@
 public class Game {
-    public string Name;
-    public string Developer;
-    public int Release_year;
-    public double Rating {get; private set;}
+    public string Name { get; private set; }
+    public string Developer { get; private set; }
+    public int Release_Year { get; private set; }
+    public double Rating { get; private set; }
     public Game(string name, string developer, int year) {
         Name = name;
         Developer = developer;
-        Release_year = year;
+        Release_Year = year;
         Rating = 0.0;
     }
     public void mut_rating(double a) {
@@ -18,7 +18,7 @@ public class Game {
     public string GetInfo() {
         return $">>> {Name} <<<\n" +
                $"Разработчик: {Developer}\n" +
-               $"Год релиза: {Release_year}\n" +
+               $"Год релиза: {Release_Year}\n" +
                $"Рейтинг: {Rating}";
     }
 }
