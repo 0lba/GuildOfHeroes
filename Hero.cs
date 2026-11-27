@@ -19,8 +19,8 @@ public string Name {
 }
     public int Health { get; private set; }
     public int MaxHealth { get; private set; }
-public int Level { get; private set; }
-public int Experience { get; private set; }
+    public int Level { get; private set; }
+    public int Experience { get; private set; }
     public Hero(string name, int health) {
     Name = name;
 
@@ -46,7 +46,7 @@ public int Experience { get; private set; }
 
     Level = 1;
     Experience = 0;
-}
+    }
 
     public void TakeDamage(int damage) {
         if (damage <= 0) {
@@ -72,18 +72,20 @@ public int Experience { get; private set; }
     }
 
     Health += amount;
-}
+    }
+    public bool CanGainExperience(int amount) {
+        if (amount <= 0) {
+            return false;
+        }
+        return amount <= int.MaxValue - Experience;
+    }
+
     public void GainExperience(int amount) {
-    if (amount <= 0) {
-        return;
+        if (!CanGainExperience(amount)) {
+            return;
+        }
+        Experience += amount;
     }
-
-    if (amount > 2147483647 - Experience) {
-        return;
-    }
-
-    Experience += amount;
-}
     public bool IsAlive() {
         return Health > 0;
     }

@@ -29,11 +29,11 @@ public class Library
             return null;
         }
         string searchName = name.Trim();
-        foreach (Game game in _games)
+        foreach (Game i in _games)
         {
-            if (string.Equals(game.Name, searchName, StringComparison.OrdinalIgnoreCase))
+            if (i.Name.ToLower() == searchName.ToLower())
             {
-                return game;
+                return i;
             }
         }
         return null;
