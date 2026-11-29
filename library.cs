@@ -2,6 +2,7 @@ public class Library
 {
     public string Name { get; private set; }
     private List<Game> _games = new List<Game>();
+    private List<GameTransfer> _transfers = new List<GameTransfer>();
 
     public Library(string name)
     {
@@ -48,17 +49,10 @@ public class Library
         }
         return _games.Remove(game);
     }
-
     public List<Game> GetGames()
     {
-        List<Game> result = new List<Game>();
-        foreach (Game game in _games)
-        {
-            result.Add(game);
-        }
-        return result;
+        return new List<Game>(_games);
     }
-
     public int CountHighlyRated(double minimum)
     {
         int count = 0;
@@ -70,5 +64,26 @@ public class Library
             }
         }
         return count;
+    }
+    public void AddTransfer(GameTransfer transfer)
+    {
+        _transfers.Add(transfer);
+    }
+
+    public List<GameTransfer> GetTransfers()
+    {
+        return new List<GameTransfer>(_transfers);
+    }
+
+    public bool IsGameTaken(Game game)
+    {
+        foreach (GameTransfer transfer in _transfers)
+        {
+            if (transfer.Status == TransferStatus.Active && transfer.TakenGame == game)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 }
